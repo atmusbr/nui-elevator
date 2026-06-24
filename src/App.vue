@@ -40,7 +40,13 @@ function select(index) {
 
 onMounted(() => {
   registerTheme({
-    main: { rgb: true, fromTo: true, hover: true, grayscaleCheck: true, default: "#5865f2" },
+    main: {
+      rgb: true,
+      fromTo: true,
+      hover: true,
+      grayscaleCheck: true,
+      default: "#5865f2",
+    },
     mainText: { rgb: true, default: "#ffffff" },
   });
 });
@@ -63,7 +69,9 @@ onMounted(() => {
           <div
             :class="[
               'absolute -top-[34.5rem] -left-[30rem] w-[60rem] h-[60rem] opacity-40',
-              theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle',
+              theme.grayscale
+                ? 'bg-shadow-circle-grayscale'
+                : 'bg-shadow-circle',
             ]"
           ></div>
           <Brand
@@ -75,7 +83,9 @@ onMounted(() => {
           <div
             :class="[
               'absolute -top-[17.5rem] -left-[15.5rem] w-[60rem] h-[60rem] opacity-20',
-              theme.grayscale ? 'bg-shadow-circle-grayscale' : 'bg-shadow-circle',
+              theme.grayscale
+                ? 'bg-shadow-circle-grayscale'
+                : 'bg-shadow-circle',
             ]"
           ></div>
         </div>
@@ -90,13 +100,17 @@ onMounted(() => {
           <h1 class="font-extrabold text-4xl">ELEVADOR</h1>
           <p class="text-white/50">Selecione o andar para qual deseja ir</p>
         </div>
-        <div class="flex-1 space-y-2 overflow-hidden overflow-y-auto scrollbar-hide">
+        <div
+          class="flex-1 space-y-2 overflow-hidden overflow-y-auto scrollbar-hide"
+        >
           <button
             v-for="(floor, index) in floors"
             :key="index"
             :class="[
               'bg-from/40 rounded-md w-full flex items-center justify-between gap-2 py-4 px-6 transition-colors',
-              theme.grayscale ? 'hover:bg-white hover:text-from' : 'hover:bg-main hover:text-mainText',
+              theme.grayscale
+                ? 'hover:bg-white hover:text-from'
+                : 'hover:bg-main hover:text-mainText',
             ]"
             @click="select(index)"
           >
